@@ -543,7 +543,9 @@ class GiveawayManager {
                 )
             );
             return interaction.reply({
-                content: `🔐 **Doğrulama:** Çekilişe katılmak için doğru cevabı seçin (60 sn):\n**${a} + ${b} = ?**`,
+                content: isEn
+                    ? `🔐 **Verification:** Pick the correct answer to enter (60s):\n**${a} + ${b} = ?**`
+                    : `🔐 **Doğrulama:** Çekilişe katılmak için doğru cevabı seçin (60 sn):\n**${a} + ${b} = ?**`,
                 components: [row],
                 flags: 64,
             });
@@ -561,10 +563,12 @@ class GiveawayManager {
         const buttons = this.buildButtons(gw);
         await interaction.update({ embeds: [embed], components: buttons }).catch(() => {});
 
-        const bonusText = entries > 1 ? ` (**${entries}x** bonus giriş!)` : '';
+        const bonusText = entries > 1
+            ? (isEn ? ` (**${entries}x** bonus entries!)` : ` (**${entries}x** bonus giriş!)`)
+            : '';
         const confirmText = gw.entry_confirm_message
             ? `${EMOJIS.SUCCESS} ${gw.entry_confirm_message}${bonusText}`
-            : `${EMOJIS.SUCCESS} Çekilişe katıldınız!${bonusText}`;
+            : `${EMOJIS.SUCCESS} ${isEn ? 'You entered the giveaway!' : 'Çekilişe katıldınız!'}${bonusText}`;
         await interaction.followUp({ content: confirmText, flags: 64 }).catch(() => {});
 
         // Drop modu veya max katılımcı dolunca otomatik bitir
@@ -582,19 +586,28 @@ class GiveawayManager {
         const pending = this.pendingCaptchas.get(key);
         this.pendingCaptchas.delete(key);
 
-        if (!pending || Date.now() > pending.expiresAt) {
-            return interaction.update({ content: `${EMOJIS.ERROR} Doğrulama süresi doldu. Lütfen tekrar **Katıl** butonuna basın.`, components: [] });
-        }
-        if (picked !== pending.answer) {
-            return interaction.update({ content: `${EMOJIS.ERROR} Yanlış cevap! Tekrar **Katıl** butonuna basıp yeni soruyu çözün.`, components: [] });
-        }
-
         const gw = giveawayDb.getGiveaway(giveawayId);
         if (!gw || gw.ended) {
-            return interaction.update({ content: `${EMOJIS.ERROR} Bu çekiliş sona erdi.`, components: [] });
+            return interaction.update({ content: `${EMOJIS.ERROR} This giveaway has ended / sona erdi.`, components: [] });
+        }
+        const isEn = giveawayDb.getGuildSettings(gw.guild_id).language === 'en';
+        if (!pending || Date.now() > pending.expiresAt) {
+            return interaction.update({
+                content: `${EMOJIS.ERROR} ${isEn ? 'Verification expired. Please click **Join** again.' : 'Doğrulama süresi doldu. Lütfen tekrar **Katıl** butonuna basın.'}`,
+                components: [],
+            });
+        }
+        if (picked !== pending.answer) {
+            return interaction.update({
+                content: `${EMOJIS.ERROR} ${isEn ? 'Wrong answer! Click **Join** to try again.' : 'Yanlış cevap! Tekrar **Katıl** butonuna basıp yeni soruyu çözün.'}`,
+                components: [],
+            });
         }
         if (giveawayDb.hasEntered(giveawayId, interaction.user.id)) {
-            return interaction.update({ content: `${EMOJIS.INFO} Zaten bu çekilişe katıldınız.`, components: [] });
+            return interaction.update({
+                content: `${EMOJIS.INFO} ${isEn ? 'You already entered this giveaway.' : 'Zaten bu çekilişe katıldınız.'}`,
+                components: [],
+            });
         }
 
         let entries = 1;
@@ -604,10 +617,12 @@ class GiveawayManager {
         giveawayDb.addEntry(giveawayId, interaction.user.id, entries);
         await this.updateGiveawayEmbed(giveawayId);
 
-        const bonusText = entries > 1 ? ` (**${entries}x** bonus giriş!)` : '';
+        const bonusText = entries > 1
+            ? (isEn ? ` (**${entries}x** bonus entries!)` : ` (**${entries}x** bonus giriş!)`)
+            : '';
         const confirmText = gw.entry_confirm_message
             ? `${EMOJIS.SUCCESS} ${gw.entry_confirm_message}${bonusText}`
-            : `${EMOJIS.SUCCESS} Doğrulama başarılı! Çekilişe katıldınız.${bonusText}`;
+            : `${EMOJIS.SUCCESS} ${isEn ? 'Verified! You entered the giveaway.' : 'Doğrulama başarılı! Çekilişe katıldınız.'}${bonusText}`;
         await interaction.update({ content: confirmText, components: [] });
 
         const updatedCount = giveawayDb.getEntryCount(giveawayId);
@@ -658,8 +673,11 @@ class GiveawayManager {
         giveawayDb.removeEntry(giveawayId, userId);
         this.updateGiveawayEmbed(giveawayId);
 
+        const isEn = giveawayDb.getGuildSettings(gw.guild_id).language === 'en';
         return interaction.update({
-            content: gw.entry_remove_message ? `${getEmojis('LEAVE')} ${gw.entry_remove_message}` : `${getEmojis('LEAVE')} Çekilişten başarıyla ayrıldınız.`,
+            content: gw.entry_remove_message
+                ? `${getEmojis('LEAVE')} ${gw.entry_remove_message}`
+                : `${getEmojis('LEAVE')} ${isEn ? 'You have left the giveaway.' : 'Çekilişten başarıyla ayrıldınız.'}`,
             components: []
         });
     }

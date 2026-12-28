@@ -33,32 +33,110 @@
       nav_settings: 'Ayarlar',
       grp_giveaways: 'Çekilişler',
       grp_server: 'Sunucu',
+      login_btn: 'Giriş Yap',
+      logout_btn: 'Çıkış Yap',
+      select_server: 'Sunucu Seç',
+      select_server_sub: 'Çekiliş panelini yönetmek istediğiniz sunucuyu seçin:',
+      search_server: 'Sunucu ara...',
+      refresh: 'Yenile',
+      add_bot: 'Botu Ekle',
+      members: 'üye',
+      active_gws: 'aktif çekiliş',
       create_gw: 'Çekiliş Oluştur',
+      create_schedule: 'Zamanlanmış Çekiliş Oluştur',
       search_gw: 'Çekiliş ara...',
+      quick_search: 'Ara...',
       tab_active: 'Aktif',
       tab_ended: 'Biten / İptal',
       tab_all: 'Tümü',
       th_prize: 'Ödül',
       th_end: 'Bitiş',
+      th_start: 'Başlangıç',
+      th_duration: 'Süre',
       th_entries: 'Katılım',
       th_status: 'Durum',
       th_actions: 'İşlemler',
+      th_server: 'Sunucu',
+      badge_active: 'Aktif',
+      badge_ended: 'Bitti',
+      badge_cancelled: 'İptal',
+      badge_pending: 'Bekliyor',
+      badge_launched: 'Başlatıldı',
       empty_gw: 'Şu anda bu görünümde çekiliş bulunmuyor!',
+      empty_sched: 'Henüz zamanlanmış çekiliş yok.',
+      empty_tpl: 'Henüz çekiliş şablonu oluşturulmadı.',
+      empty_all_gw: 'Henüz hiç çekiliş oluşturulmadı.',
+      empty_entries: 'Henüz katılımcı yok.',
+      new_tpl: 'Yeni Çekiliş Şablonu',
+      tpl_name: 'Şablon Adı *',
+      tpl_prize: 'Varsayılan Ödül',
+      tpl_duration: 'Süre',
+      tpl_winners: 'Kazanan Sayısı',
+      tpl_desc: 'Açıklama',
+      tpl_start_gw: 'Çekiliş Başlat',
+      save: 'Kaydet',
+      cancel: 'İptal',
+      close: 'Kapat',
       settings_title: 'Sunucu Ayarları',
       save_settings: 'Ayarları Kaydet',
       settings_saved: 'Ayarlar kaydedildi!',
+      s_creator_t: 'Çekiliş Oluşturucu Rolleri',
+      s_creator_d: 'Çekiliş oluşturma, planlama ve reroll yapabilecek rolleri belirleyin (en fazla 5 rol).',
+      s_manager_t: 'Çekiliş Yönetici Rolleri',
+      s_manager_d: 'Düzenleme, silme ve şablon yönetimi dahil tüm bot yetkilerine sahip roller (en fazla 5 rol).',
       lang_title: 'Dil',
       lang_desc: 'Botun ve panelin bu sunucuda kullanacağı dil.',
+      s_public_t: 'Herkese Açık Çekilişler',
+      s_public_d: 'Çekilişlerin genel Çekilişler sayfasında listelenmesini sağlar.',
+      s_captcha_t: 'Captcha Doğrulaması',
+      s_captcha_d: 'Bot ve script katılımını engellemek için tüm çekilişlerde 4 butonlu matematik sorusu sorar.',
+      s_tpl_t: 'Varsayılan Çekiliş Şablonu',
+      s_tpl_d: 'Yeni oluşturulan çekilişlere otomatik uygulanacak şablonu seçin.',
+      s_dm_host_t: 'Çekiliş Sahibine DM',
+      s_dm_host_d: 'Çekiliş sona erdiğinde çekiliş sahibine sonuçları özel mesajla bildirir.',
+      s_dm_win_t: 'Kazananlara DM',
+      s_dm_win_d: 'Çekiliş sona erdiğinde kazananlara özel mesaj gönderir.',
+      s_logger_t: 'Log Sistemi (Logger)',
+      s_logger_d: 'Çekiliş olaylarını seçili kanala otomatik embed olarak kaydeder.',
       kpi_total: 'Toplam',
       kpi_active: 'Aktif',
       kpi_ended: 'Biten',
       kpi_entries: 'Katılım',
+      kpi_status: 'Durum',
+      kpi_ping: 'Gecikme (Ping)',
+      kpi_uptime: 'Çalışma Süresi',
+      kpi_servers: 'Sunucular',
+      online: 'Çevrimiçi',
+      offline: 'Kapalı',
+      all_gw_title: 'Tüm Çekilişler',
+      all_gw_sub: 'Botun bulunduğu tüm sunuculardaki son çekilişler',
+      status_title: 'Bot Durumu',
+      manage: 'Yönet',
       btn_entries: 'Katılımcı',
       btn_edit: 'Düzenle',
       btn_end: 'Bitir',
       btn_reroll: 'Reroll',
       btn_cancel: 'İptal',
       btn_delete: 'Sil',
+      btn_remove: 'Çıkar',
+      add_role: '+ Rol Ekle',
+      no_role: 'Henüz rol seçilmedi',
+      roles_selected: 'rol seçili',
+      select_opt: 'Seçiniz...',
+      select_ch: 'Kanal seçin...',
+      live_preview: 'Canlı Discord Önizleme',
+      hero_title_1: 'Yeni Nesil Çekilişler',
+      hero_title_2: 'Oluşturmaya Hazır Ol',
+      hero_desc: 'Rumexus Giveaway ile sunucunda <strong>tamamen özelleştirilebilir çekilişler</strong> başlat, görsel yükle, rolleri ve kazananları tek panelden yönet.',
+      hero_trust: 'SQLite altyapılı · Anlık senkronizasyon',
+      hero_login: 'Discord ile Giriş Yap',
+      hero_invite: 'Botu Davet Et',
+      modal_create_title: 'Yeni Çekiliş Oluştur',
+      modal_edit_title: 'Çekilişi Düzenle',
+      modal_sched_title: 'Zamanlanmış Çekiliş Oluştur',
+      modal_submit_create: 'Çekilişi Başlat',
+      modal_submit_edit: 'Kaydet',
+      modal_submit_sched: 'Zamanla',
     },
     en: {
       nav_servers: 'Servers',
@@ -70,32 +148,110 @@
       nav_settings: 'Settings',
       grp_giveaways: 'Giveaways',
       grp_server: 'Server',
+      login_btn: 'Login',
+      logout_btn: 'Logout',
+      select_server: 'Select Server',
+      select_server_sub: 'Please select the server you want to use the dashboard of:',
+      search_server: 'Search a server...',
+      refresh: 'Refresh',
+      add_bot: 'Add Bot',
+      members: 'members',
+      active_gws: 'active giveaways',
       create_gw: 'Create Giveaway',
+      create_schedule: 'Create Scheduled Giveaway',
       search_gw: 'Search giveaways...',
+      quick_search: 'Search...',
       tab_active: 'Active',
       tab_ended: 'Ended / Cancelled',
       tab_all: 'All',
       th_prize: 'Prize',
       th_end: 'Ends in',
+      th_start: 'Starts at',
+      th_duration: 'Duration',
       th_entries: 'Entries',
       th_status: 'Status',
       th_actions: 'Actions',
+      th_server: 'Server',
+      badge_active: 'Active',
+      badge_ended: 'Ended',
+      badge_cancelled: 'Cancelled',
+      badge_pending: 'Pending',
+      badge_launched: 'Launched',
       empty_gw: 'No giveaways are running currently!',
+      empty_sched: 'No scheduled giveaways yet.',
+      empty_tpl: 'No giveaway templates yet.',
+      empty_all_gw: 'No giveaways created yet.',
+      empty_entries: 'No participants yet.',
+      new_tpl: 'New Giveaway Template',
+      tpl_name: 'Template Name *',
+      tpl_prize: 'Default Prize',
+      tpl_duration: 'Duration',
+      tpl_winners: 'Winners',
+      tpl_desc: 'Description',
+      tpl_start_gw: 'Start Giveaway',
+      save: 'Save',
+      cancel: 'Cancel',
+      close: 'Close',
       settings_title: 'Server Settings',
       save_settings: 'Save Settings',
       settings_saved: 'Settings saved!',
+      s_creator_t: 'Giveaway Creator Roles',
+      s_creator_d: 'Set roles that can create, schedule and reroll giveaways. Up to 5 roles may be set.',
+      s_manager_t: 'Giveaway Manager Roles',
+      s_manager_d: 'Set roles that have all permissions in the bot, including editing and deleting giveaways, schedules, and templates. Up to 5 roles may be set.',
       lang_title: 'Language',
       lang_desc: 'The language the bot and dashboard use in this server.',
+      s_public_t: 'Public Giveaways',
+      s_public_d: 'Enable to publicly list your giveaways on the Giveaways page.',
+      s_captcha_t: 'Require Captcha Completion',
+      s_captcha_d: 'Require participants to solve a 4-button math captcha before entering giveaways.',
+      s_tpl_t: 'Default Giveaway Template',
+      s_tpl_d: 'Select a template to automatically apply to all new giveaways.',
+      s_dm_host_t: 'DM Giveaway Host',
+      s_dm_host_d: 'Enable to DM the giveaway host when a giveaway they hosted ends.',
+      s_dm_win_t: 'DM Giveaway Winners',
+      s_dm_win_d: 'Enable to DM the giveaway winners after a giveaway ends.',
+      s_logger_t: 'Logger',
+      s_logger_d: 'Automatically log giveaway events to the selected channel as embeds.',
       kpi_total: 'Total',
       kpi_active: 'Active',
       kpi_ended: 'Ended',
       kpi_entries: 'Entries',
+      kpi_status: 'Status',
+      kpi_ping: 'Latency (Ping)',
+      kpi_uptime: 'Uptime',
+      kpi_servers: 'Servers',
+      online: 'Online',
+      offline: 'Offline',
+      all_gw_title: 'All Giveaways',
+      all_gw_sub: 'Recent giveaways across all your servers',
+      status_title: 'Bot Status',
+      manage: 'Manage',
       btn_entries: 'Entries',
       btn_edit: 'Edit',
       btn_end: 'End',
       btn_reroll: 'Reroll',
       btn_cancel: 'Cancel',
       btn_delete: 'Delete',
+      btn_remove: 'Remove',
+      add_role: '+ Add Role',
+      no_role: 'No roles selected yet',
+      roles_selected: 'roles selected',
+      select_opt: 'Select...',
+      select_ch: 'Select channel...',
+      live_preview: 'Live Discord Preview',
+      hero_title_1: 'Ready to Create Next',
+      hero_title_2: 'Level Giveaways',
+      hero_desc: 'With Rumexus Giveaway, you can create <strong>highly customizable giveaways</strong>, upload images, and manage roles and winners from one dashboard.',
+      hero_trust: 'Powered by SQLite · Real-time Discord sync',
+      hero_login: 'Login with Discord',
+      hero_invite: 'Invite Bot',
+      modal_create_title: 'Create Giveaway',
+      modal_edit_title: 'Edit Giveaway',
+      modal_sched_title: 'Schedule Giveaway',
+      modal_submit_create: 'Start Giveaway',
+      modal_submit_edit: 'Save Changes',
+      modal_submit_sched: 'Schedule',
     },
   };
 
@@ -221,11 +377,11 @@
             <div class="profile-handle">@${esc(user.username)}</div>
           </div>
           <div class="profile-sep"></div>
-          <a href="#/" class="profile-item" data-menu-close>Dashboard</a>
-          <a href="#/giveaways" class="profile-item" data-menu-close>Çekilişler</a>
-          <a href="#/status" class="profile-item" data-menu-close>Durum</a>
+          <a href="#/" class="profile-item" data-menu-close>${t('nav_servers')}</a>
+          <a href="#/giveaways" class="profile-item" data-menu-close>${t('nav_giveaways')}</a>
+          <a href="#/status" class="profile-item" data-menu-close>${t('nav_status')}</a>
           <div class="profile-sep"></div>
-          <button type="button" id="btn-logout" class="profile-item profile-logout">Çıkış Yap</button>
+          <button type="button" id="btn-logout" class="profile-item profile-logout">${t('logout_btn')}</button>
         </div>
       `;
       const trigger = document.getElementById('profile-trigger');
@@ -266,7 +422,7 @@
       profile.innerHTML = `
         <a href="/auth/login" class="btn btn-discord btn-sm">
           ${DISCORD_SVG}
-          Giriş Yap
+          ${t('login_btn')}
         </a>
       `;
     }
@@ -298,24 +454,24 @@
       <section class="hero ${shouldAnimate ? 'hero-animate' : ''}">
         <div class="hero-left">
           <h1 class="hero-title entrance" style="--delay:120ms">
-            Yeni Nesil Çekilişler<br />
-            <span class="hero-accent">Oluşturmaya Hazır Ol</span>
+            ${t('hero_title_1')}<br />
+            <span class="hero-accent">${t('hero_title_2')}</span>
           </h1>
           <p class="hero-desc entrance" style="--delay:250ms">
-            Giveaway Bot ile sunucunda <strong>tamamen özelleştirilebilir çekilişler</strong> başlat, görsel yükle, rolleri ve kazananları tek panelden yönet.
+            ${t('hero_desc')}
           </p>
           <p class="hero-trust entrance" style="--delay:370ms">
-            ${guildCount > 0 ? `${guildCount} aktif Discord sunucusu · ` : ''}SQLite altyapılı · Anlık senkronizasyon
+            ${guildCount > 0 ? `${guildCount} ${t('kpi_servers')} · ` : ''}${t('hero_trust')}
           </p>
           ${errorMsg ? `<div class="form-error hero-error entrance" style="--delay:430ms">${esc(errorMsg)}</div>` : ''}
-          ${!state.auth.oauthConfigured ? `<div class="form-error hero-error entrance" style="--delay:430ms">OAuth2 için <code>.env</code> dosyasında <code>DISCORD_CLIENT_SECRET</code> tanımlanmalı.</div>` : ''}
+          ${!state.auth.oauthConfigured ? `<div class="form-error hero-error entrance" style="--delay:430ms">OAuth2: <code>DISCORD_CLIENT_SECRET</code> required in <code>.env</code>.</div>` : ''}
           <div class="hero-actions entrance" style="--delay:490ms">
             <a href="/auth/login" class="btn btn-discord btn-lg">
               ${DISCORD_SVG}
-              Discord ile Giriş Yap
+              ${t('hero_login')}
             </a>
             <a href="${esc(inviteUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
-              Botu Davet Et
+              ${t('hero_invite')}
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
             </a>
           </div>
@@ -406,33 +562,33 @@
     const filtered = state.guilds.filter((g) => !q || g.name.toLowerCase().includes(q));
 
     app.innerHTML = `
-      <h1 class="page-title">Sunucu Seç</h1>
-      <p class="page-subtitle">Çekiliş panelini yönetmek istediğiniz sunucuyu seçin:</p>
+      <h1 class="page-title">${t('select_server')}</h1>
+      <p class="page-subtitle">${t('select_server_sub')}</p>
       <div class="toolbar">
         <div class="search-wrap">
-          <input id="server-search" type="search" placeholder="Sunucu ara..." value="${esc(state.search)}" aria-label="Sunucu ara" />
+          <input id="server-search" type="search" placeholder="${t('search_server')}" value="${esc(state.search)}" aria-label="${t('search_server')}" />
           <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </div>
         <button id="refresh-servers" type="button" class="btn btn-primary">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
-          Yenile
+          ${t('refresh')}
         </button>
       </div>
       <div class="server-list">
         ${filtered.length === 0
-          ? `<div class="empty-state">Sunucu bulunamadı.</div>`
+          ? `<div class="empty-state">${state.lang === 'en' ? 'No servers found.' : 'Sunucu bulunamadı.'}</div>`
           : filtered.map((g) => `
             <div class="server-card">
               <div class="server-left">
                 ${serverIconHtml(g)}
                 <div class="server-info">
                   <div class="server-name">${esc(g.name)}</div>
-                  ${g.hasBot ? `<div class="server-meta">${g.memberCount} üye · ${g.activeGiveaways} aktif çekiliş</div>` : ''}
+                  ${g.hasBot ? `<div class="server-meta">${g.memberCount} ${t('members')} · ${g.activeGiveaways} ${t('active_gws')}</div>` : ''}
                 </div>
               </div>
               ${g.hasBot
                 ? `<a class="btn btn-primary" href="#/dashboard/${esc(g.id)}">Dashboard</a>`
-                : `<a class="btn btn-add-bot" href="${esc(g.inviteUrl)}" target="_blank" rel="noopener noreferrer">Add Bot</a>`
+                : `<a class="btn btn-add-bot" href="${esc(g.inviteUrl)}" target="_blank" rel="noopener noreferrer">${t('add_bot')}</a>`
               }
             </div>
           `).join('')}
@@ -573,28 +729,28 @@
 
     tbody.innerHTML = list.map((g, i) => {
       const badge = g.cancelled
-        ? `<span class="badge badge-cancelled">İptal</span>`
+        ? `<span class="badge badge-cancelled">${t('badge_cancelled')}</span>`
         : g.ended
-          ? `<span class="badge badge-ended">Bitti</span>`
-          : `<span class="badge badge-active">Aktif</span>`;
+          ? `<span class="badge badge-ended">${t('badge_ended')}</span>`
+          : `<span class="badge badge-active">${t('badge_active')}</span>`;
       return `
         <tr>
           <td class="mono">${i + 1}</td>
           <td>
             <div><strong>${esc(g.prize)}</strong></div>
-            <div class="server-meta">#${esc(g.channelName)} · ${g.winner_count} kazanan</div>
+            <div class="server-meta">#${esc(g.channelName)} · ${g.winner_count} ${state.lang === 'en' ? 'winners' : 'kazanan'}</div>
           </td>
           <td>${esc(formatRelative(g.end_time))}</td>
           <td class="mono">${g.entryCount}</td>
           <td>${badge}</td>
           <td>
             <div class="row-actions">
-              <button type="button" class="btn btn-secondary btn-sm" data-action="entries" data-id="${g.id}">Katılımcı</button>
-              ${!g.ended ? `<button type="button" class="btn btn-secondary btn-sm" data-action="edit" data-id="${g.id}">Düzenle</button>` : ''}
-              ${!g.ended ? `<button type="button" class="btn btn-success btn-sm" data-action="end" data-id="${g.id}">Bitir</button>` : ''}
-              ${g.ended && !g.cancelled ? `<button type="button" class="btn btn-primary btn-sm" data-action="reroll" data-id="${g.id}">Reroll</button>` : ''}
-              ${!g.ended ? `<button type="button" class="btn btn-danger btn-sm" data-action="cancel" data-id="${g.id}">İptal</button>` : ''}
-              <button type="button" class="btn btn-ghost btn-sm" data-action="delete" data-id="${g.id}">Sil</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-action="entries" data-id="${g.id}">${t('btn_entries')}</button>
+              ${!g.ended ? `<button type="button" class="btn btn-secondary btn-sm" data-action="edit" data-id="${g.id}">${t('btn_edit')}</button>` : ''}
+              ${!g.ended ? `<button type="button" class="btn btn-success btn-sm" data-action="end" data-id="${g.id}">${t('btn_end')}</button>` : ''}
+              ${g.ended && !g.cancelled ? `<button type="button" class="btn btn-primary btn-sm" data-action="reroll" data-id="${g.id}">${t('btn_reroll')}</button>` : ''}
+              ${!g.ended ? `<button type="button" class="btn btn-danger btn-sm" data-action="cancel" data-id="${g.id}">${t('btn_cancel')}</button>` : ''}
+              <button type="button" class="btn btn-ghost btn-sm" data-action="delete" data-id="${g.id}">${t('btn_delete')}</button>
             </div>
           </td>
         </tr>
@@ -688,31 +844,33 @@
       const body = `
         <div class="shell-toolbar">
           <h1>${t('nav_schedules')}</h1>
-          <button id="btn-create-schedule" type="button" class="btn btn-primary">Zamanlanmış Çekiliş Oluştur</button>
+          <button id="btn-create-schedule" type="button" class="btn btn-primary">${t('create_schedule')}</button>
         </div>
 
         <div class="data-table-wrap">
           <table class="data-table">
             <thead>
-              <tr><th>No.</th><th>Ödül</th><th>Başlangıç</th><th>Süre</th><th>Durum</th><th>İşlem</th></tr>
+              <tr><th>No.</th><th>${t('th_prize')}</th><th>${t('th_start')}</th><th>${t('th_duration')}</th><th>${t('th_status')}</th><th>${t('th_actions')}</th></tr>
             </thead>
             <tbody>
               ${schedules.length === 0
-                ? `<tr><td colspan="6" class="table-empty">Henüz zamanlanmış çekiliş yok.</td></tr>`
+                ? `<tr><td colspan="6" class="table-empty">${t('empty_sched')}</td></tr>`
                 : schedules.map((sc, i) => {
                     const st = sc.status === 'launched'
-                      ? `<span class="badge badge-active">Başlatıldı</span>`
-                      : `<span class="badge badge-ended">Bekliyor</span>`;
+                      ? `<span class="badge badge-active">${t('badge_launched')}</span>`
+                      : `<span class="badge badge-ended">${t('badge_pending')}</span>`;
                     const durHours = Math.round((sc.duration_ms / 3600000) * 10) / 10;
-                    const durText = sc.duration_ms < 3600000 ? `${Math.round(sc.duration_ms / 60000)} dk` : `${durHours} saat`;
+                    const durText = sc.duration_ms < 3600000
+                      ? `${Math.round(sc.duration_ms / 60000)} ${state.lang === 'en' ? 'min' : 'dk'}`
+                      : `${durHours} ${state.lang === 'en' ? 'h' : 'saat'}`;
                     return `
                       <tr>
                         <td class="mono">${i + 1}</td>
                         <td><strong>${esc(sc.prize)}</strong></td>
-                        <td>${esc(new Date(sc.start_at).toLocaleString('tr-TR'))}</td>
+                        <td>${esc(new Date(sc.start_at).toLocaleString(state.lang === 'en' ? 'en-US' : 'tr-TR'))}</td>
                         <td class="mono">${esc(durText)}</td>
                         <td>${st}</td>
-                        <td><button type="button" class="btn btn-danger btn-sm" data-del-sc="${sc.id}">Sil</button></td>
+                        <td><button type="button" class="btn btn-danger btn-sm" data-del-sc="${sc.id}">${t('btn_delete')}</button></td>
                       </tr>
                     `;
                   }).join('')}
@@ -751,34 +909,34 @@
       await loadGuildContext(guildId);
       const body = `
         <div class="shell-toolbar">
-          <h1>Çekiliş Şablonları</h1>
-          <button id="btn-new-tpl" type="button" class="btn btn-primary">Yeni Çekiliş Şablonu</button>
+          <h1>${t('nav_templates')}</h1>
+          <button id="btn-new-tpl" type="button" class="btn btn-primary">${t('new_tpl')}</button>
         </div>
         <div id="tpl-form-wrap" class="gw-card" hidden style="margin-bottom:18px">
           <div class="field-row">
-            <label class="field"><span>Şablon Adı *</span><input id="tpl-name" placeholder="Örn: Haftalık Nitro Çekilişi" /></label>
-            <label class="field"><span>Varsayılan Ödül</span><input id="tpl-prize" placeholder="Discord Nitro" /></label>
+            <label class="field"><span>${t('tpl_name')}</span><input id="tpl-name" placeholder="Nitro" /></label>
+            <label class="field"><span>${t('tpl_prize')}</span><input id="tpl-prize" placeholder="Discord Nitro" /></label>
           </div>
           <div class="field-row">
-            <label class="field"><span>Süre</span><input id="tpl-duration" value="1d" /></label>
-            <label class="field"><span>Kazanan Sayısı</span><input id="tpl-winners" type="number" min="1" max="50" value="1" /></label>
+            <label class="field"><span>${t('tpl_duration')}</span><input id="tpl-duration" value="1d" /></label>
+            <label class="field"><span>${t('tpl_winners')}</span><input id="tpl-winners" type="number" min="1" max="50" value="1" /></label>
           </div>
-          <label class="field"><span>Açıklama</span><input id="tpl-desc" placeholder="Çekiliş açıklaması..." /></label>
+          <label class="field"><span>${t('tpl_desc')}</span><input id="tpl-desc" placeholder="..." /></label>
           <div class="row-actions">
-            <button id="tpl-save-btn" type="button" class="btn btn-primary btn-sm">Kaydet</button>
-            <button id="tpl-cancel-btn" type="button" class="btn btn-secondary btn-sm">İptal</button>
+            <button id="tpl-save-btn" type="button" class="btn btn-primary btn-sm">${t('save')}</button>
+            <button id="tpl-cancel-btn" type="button" class="btn btn-secondary btn-sm">${t('cancel')}</button>
           </div>
         </div>
         <div class="templates-grid">
           ${state.templates.length === 0
-            ? `<div class="empty-state" style="grid-column:1/-1">Henüz çekiliş şablonu oluşturulmadı.</div>`
-            : state.templates.map((t) => `
+            ? `<div class="empty-state" style="grid-column:1/-1">${t('empty_tpl')}</div>`
+            : state.templates.map((tItem) => `
               <div class="template-card">
-                <h3>${esc(t.name)}</h3>
-                <div class="server-meta">${esc(t.prize || 'Ödül belirtilmedi')} · ${esc(t.duration || '1h')} · ${t.winner_count} kazanan</div>
+                <h3>${esc(tItem.name)}</h3>
+                <div class="server-meta">${esc(tItem.prize || '-')} · ${esc(tItem.duration || '1h')} · ${tItem.winner_count} ${state.lang === 'en' ? 'winners' : 'kazanan'}</div>
                 <div class="row-actions">
-                  <button type="button" class="btn btn-primary btn-sm" data-use-tpl="${t.id}">Çekiliş Başlat</button>
-                  <button type="button" class="btn btn-danger btn-sm" data-del-tpl="${t.id}">Sil</button>
+                  <button type="button" class="btn btn-primary btn-sm" data-use-tpl="${tItem.id}">${t('tpl_start_gw')}</button>
+                  <button type="button" class="btn btn-danger btn-sm" data-del-tpl="${tItem.id}">${t('btn_delete')}</button>
                 </div>
               </div>
             `).join('')}
@@ -873,8 +1031,8 @@
           <div class="setting-item">
             <div class="setting-head">
               <div>
-                <h2 class="setting-title">Çekiliş Oluşturucu Rolleri</h2>
-                <p class="setting-desc">Çekiliş oluşturma, planlama ve reroll yapabilecek rolleri belirleyin (en fazla 5 rol).</p>
+                <h2 class="setting-title">${t('s_creator_t')}</h2>
+                <p class="setting-desc">${t('s_creator_d')}</p>
               </div>
               <label class="switch"><input id="set-creator-en" type="checkbox" ${s.creator_roles_enabled ? 'checked' : ''} /><span class="slider"></span></label>
             </div>
@@ -886,8 +1044,8 @@
           <div class="setting-item">
             <div class="setting-head">
               <div>
-                <h2 class="setting-title">Çekiliş Yönetici Rolleri</h2>
-                <p class="setting-desc">Düzenleme, silme ve şablon yönetimi dahil tüm bot yetkilerine sahip roller (en fazla 5 rol).</p>
+                <h2 class="setting-title">${t('s_manager_t')}</h2>
+                <p class="setting-desc">${t('s_manager_d')}</p>
               </div>
               <label class="switch"><input id="set-manager-en" type="checkbox" ${s.manager_roles_enabled ? 'checked' : ''} /><span class="slider"></span></label>
             </div>
@@ -899,8 +1057,8 @@
           <div class="setting-item">
             <div class="setting-head">
               <div>
-                <h2 class="setting-title">Dil</h2>
-                <p class="setting-desc">Botun bu sunucuda kullanacağı dil.</p>
+                <h2 class="setting-title">${t('lang_title')}</h2>
+                <p class="setting-desc">${t('lang_desc')}</p>
               </div>
             </div>
             <div class="setting-control">
@@ -914,8 +1072,8 @@
           <div class="setting-item">
             <div class="setting-head">
               <div>
-                <h2 class="setting-title">Herkese Açık Çekilişler</h2>
-                <p class="setting-desc">Çekilişlerin genel Çekilişler sayfasında listelenmesini sağlar.</p>
+                <h2 class="setting-title">${t('s_public_t')}</h2>
+                <p class="setting-desc">${t('s_public_d')}</p>
               </div>
               <label class="switch"><input id="set-public" type="checkbox" ${s.public_giveaways ? 'checked' : ''} /><span class="slider"></span></label>
             </div>
@@ -924,8 +1082,8 @@
           <div class="setting-item">
             <div class="setting-head">
               <div>
-                <h2 class="setting-title">Captcha Doğrulaması</h2>
-                <p class="setting-desc">Bot ve script katılımını engellemek için tüm çekilişlerde 4 butonlu matematik sorusu sorar.</p>
+                <h2 class="setting-title">${t('s_captcha_t')}</h2>
+                <p class="setting-desc">${t('s_captcha_d')}</p>
               </div>
               <label class="switch"><input id="set-captcha" type="checkbox" ${s.require_captcha ? 'checked' : ''} /><span class="slider"></span></label>
             </div>
@@ -934,21 +1092,21 @@
           <div class="setting-item">
             <div class="setting-head">
               <div>
-                <h2 class="setting-title">Varsayılan Çekiliş Şablonu</h2>
-                <p class="setting-desc">Yeni oluşturulan çekilişlere otomatik uygulanacak şablonu seçin.</p>
+                <h2 class="setting-title">${t('s_tpl_t')}</h2>
+                <p class="setting-desc">${t('s_tpl_d')}</p>
               </div>
               <label class="switch"><input id="set-tpl-en" type="checkbox" ${s.default_template_enabled ? 'checked' : ''} /><span class="slider"></span></label>
             </div>
             <div class="setting-control" id="wrap-tpl" ${s.default_template_enabled ? '' : 'hidden'}>
-              <select id="set-tpl-id"><option value="">Seçiniz...</option>${tplOpts}</select>
+              <select id="set-tpl-id"><option value="">${t('select_opt')}</option>${tplOpts}</select>
             </div>
           </div>
 
           <div class="setting-item">
             <div class="setting-head">
               <div>
-                <h2 class="setting-title">Çekiliş Sahibine DM</h2>
-                <p class="setting-desc">Çekiliş sona erdiğinde çekiliş sahibine sonuçları özel mesajla bildirir.</p>
+                <h2 class="setting-title">${t('s_dm_host_t')}</h2>
+                <p class="setting-desc">${t('s_dm_host_d')}</p>
               </div>
               <label class="switch"><input id="set-dm-host" type="checkbox" ${s.dm_host ? 'checked' : ''} /><span class="slider"></span></label>
             </div>
@@ -957,8 +1115,8 @@
           <div class="setting-item">
             <div class="setting-head">
               <div>
-                <h2 class="setting-title">Kazananlara DM</h2>
-                <p class="setting-desc">Çekiliş sona erdiğinde kazananlara özel mesaj gönderir.</p>
+                <h2 class="setting-title">${t('s_dm_win_t')}</h2>
+                <p class="setting-desc">${t('s_dm_win_d')}</p>
               </div>
               <label class="switch"><input id="set-dm-winners" type="checkbox" ${s.dm_winners ? 'checked' : ''} /><span class="slider"></span></label>
             </div>
@@ -967,13 +1125,13 @@
           <div class="setting-item">
             <div class="setting-head">
               <div>
-                <h2 class="setting-title">Log Sistemi (Logger)</h2>
-                <p class="setting-desc">Çekiliş sonuçlarını seçili kanala otomatik embed olarak kaydeder.</p>
+                <h2 class="setting-title">${t('s_logger_t')}</h2>
+                <p class="setting-desc">${t('s_logger_d')}</p>
               </div>
               <label class="switch"><input id="set-logger-en" type="checkbox" ${s.logger_enabled ? 'checked' : ''} /><span class="slider"></span></label>
             </div>
             <div class="setting-control" id="wrap-logger" ${s.logger_enabled ? '' : 'hidden'}>
-              <select id="set-logger-ch"><option value="">Kanal seçin...</option>${chOpts}</select>
+              <select id="set-logger-ch"><option value="">${t('select_ch')}</option>${chOpts}</select>
             </div>
           </div>
         </div>
@@ -995,9 +1153,9 @@
         }
 
         function renderChips() {
-          countEl.textContent = `${selectedSet.size} / 5 rol seçili`;
+          countEl.textContent = `${selectedSet.size} / 5 ${t('roles_selected')}`;
           if (selectedSet.size === 0) {
-            chipsEl.innerHTML = `<span class="role-empty">Henüz rol seçilmedi</span>`;
+            chipsEl.innerHTML = `<span class="role-empty">${t('no_role')}</span>`;
             return;
           }
           chipsEl.innerHTML = [...selectedSet].map((id) => {
@@ -1112,14 +1270,14 @@
       const data = await api('/api/giveaways');
       const list = data.giveaways || [];
       app.innerHTML = `
-        <h1 class="page-title">Tüm Çekilişler</h1>
-        <p class="page-subtitle">Botun bulunduğu tüm sunuculardaki son çekilişler (${list.length})</p>
+        <h1 class="page-title">${t('all_gw_title')}</h1>
+        <p class="page-subtitle">${t('all_gw_sub')} (${list.length})</p>
         <div class="data-table-wrap">
           <table class="data-table">
-            <thead><tr><th>No.</th><th>Sunucu</th><th>Ödül</th><th>Bitiş</th><th>Katılım</th><th>İşlem</th></tr></thead>
+            <thead><tr><th>No.</th><th>${t('th_server')}</th><th>${t('th_prize')}</th><th>${t('th_end')}</th><th>${t('th_entries')}</th><th>${t('th_actions')}</th></tr></thead>
             <tbody>
               ${list.length === 0
-                ? `<tr><td colspan="6" class="table-empty">Henüz hiç çekiliş oluşturulmadı.</td></tr>`
+                ? `<tr><td colspan="6" class="table-empty">${t('empty_all_gw')}</td></tr>`
                 : list.map((g, i) => `
                   <tr>
                     <td class="mono">${i + 1}</td>
@@ -1127,7 +1285,7 @@
                     <td><strong>${esc(g.prize)}</strong></td>
                     <td>${esc(formatRelative(g.end_time))}</td>
                     <td class="mono">${g.entryCount}</td>
-                    <td><a class="btn btn-primary btn-sm" href="#/dashboard/${esc(g.guild_id)}">Yönet</a></td>
+                    <td><a class="btn btn-primary btn-sm" href="#/dashboard/${esc(g.guild_id)}">${t('manage')}</a></td>
                   </tr>
                 `).join('')}
             </tbody>
@@ -1147,17 +1305,17 @@
     try {
       const s = await api('/api/status');
       app.innerHTML = `
-        <h1 class="page-title">Bot Durumu</h1>
+        <h1 class="page-title">${t('status_title')}</h1>
         <p class="page-subtitle">${esc(s.botTag)} · Prefix: <span class="mono">${esc(s.prefix)}</span> · Node ${esc(s.nodeVersion)}</p>
         <div class="stats-grid">
-          <div class="stat-card"><div class="stat-label">Durum</div><div class="stat-value ${s.online ? 'green' : ''}">${s.online ? 'Çevrimiçi' : 'Kapalı'}</div></div>
-          <div class="stat-card"><div class="stat-label">Gecikme (Ping)</div><div class="stat-value blue">${s.ping} ms</div></div>
-          <div class="stat-card"><div class="stat-label">Çalışma Süresi</div><div class="stat-value">${esc(formatUptime(s.uptime))}</div></div>
-          <div class="stat-card"><div class="stat-label">Sunucular</div><div class="stat-value">${s.guildCount}</div></div>
-          <div class="stat-card"><div class="stat-label">Aktif Çekiliş</div><div class="stat-value green">${s.activeGiveaways}</div></div>
-          <div class="stat-card"><div class="stat-label">Biten Çekiliş</div><div class="stat-value">${s.endedGiveaways}</div></div>
-          <div class="stat-card"><div class="stat-label">Toplam Çekiliş</div><div class="stat-value">${s.totalGiveaways}</div></div>
-          <div class="stat-card"><div class="stat-label">Toplam Katılım</div><div class="stat-value amber">${s.totalEntries}</div></div>
+          <div class="stat-card"><div class="stat-label">${t('kpi_status')}</div><div class="stat-value ${s.online ? 'green' : ''}">${s.online ? t('online') : t('offline')}</div></div>
+          <div class="stat-card"><div class="stat-label">${t('kpi_ping')}</div><div class="stat-value blue">${s.ping} ms</div></div>
+          <div class="stat-card"><div class="stat-label">${t('kpi_uptime')}</div><div class="stat-value">${esc(formatUptime(s.uptime))}</div></div>
+          <div class="stat-card"><div class="stat-label">${t('kpi_servers')}</div><div class="stat-value">${s.guildCount}</div></div>
+          <div class="stat-card"><div class="stat-label">${t('kpi_active')}</div><div class="stat-value green">${s.activeGiveaways}</div></div>
+          <div class="stat-card"><div class="stat-label">${t('kpi_ended')}</div><div class="stat-value">${s.endedGiveaways}</div></div>
+          <div class="stat-card"><div class="stat-label">${t('kpi_total')}</div><div class="stat-value">${s.totalGiveaways}</div></div>
+          <div class="stat-card"><div class="stat-label">${t('kpi_entries')}</div><div class="stat-value amber">${s.totalEntries}</div></div>
         </div>
       `;
     } catch (err) {
@@ -1249,11 +1407,11 @@
     document.getElementById('wrap-duration-mode').hidden = false;
     document.getElementById('wrap-datetime-mode').hidden = true;
     document.getElementById('gw-dialog-title').textContent = isSchedule
-      ? 'Zamanlanmış Çekiliş Oluştur'
-      : isEdit ? 'Çekilişi Düzenle' : 'Yeni Çekiliş Oluştur';
+      ? t('modal_sched_title')
+      : isEdit ? t('modal_edit_title') : t('modal_create_title');
     document.getElementById('gw-submit-btn').textContent = isSchedule
-      ? 'Zamanla'
-      : isEdit ? 'Kaydet' : 'Çekilişi Başlat';
+      ? t('modal_submit_sched')
+      : isEdit ? t('modal_submit_edit') : t('modal_submit_create');
     document.getElementById('channel-field').hidden = isEdit;
     document.getElementById('create-msg-field').hidden = isEdit;
     document.getElementById('duration-label').textContent = isEdit ? 'Yeni Süre (boşsa değişmez)' : 'Süre *';
