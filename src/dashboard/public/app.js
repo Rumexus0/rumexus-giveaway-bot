@@ -1239,8 +1239,15 @@
     document.getElementById('gw-edit-id').value = isEdit ? String(gw.id) : '';
     document.getElementById('gw-schedule-mode').value = isSchedule ? '1' : '';
     document.getElementById('schedule-start-field').hidden = !isSchedule;
+    document.getElementById('end-mode-toggle').hidden = !isSchedule;
     document.getElementById('gw-start-time').value = '';
     document.getElementById('gw-start-duration').value = '';
+    // Always reset end mode to duration when opening normal giveaway modal
+    endMode = 'duration';
+    document.getElementById('mode-duration')?.classList.add('active');
+    document.getElementById('mode-datetime')?.classList.remove('active');
+    document.getElementById('wrap-duration-mode').hidden = false;
+    document.getElementById('wrap-datetime-mode').hidden = true;
     document.getElementById('gw-dialog-title').textContent = isSchedule
       ? 'Zamanlanmış Çekiliş Oluştur'
       : isEdit ? 'Çekilişi Düzenle' : 'Yeni Çekiliş Oluştur';
