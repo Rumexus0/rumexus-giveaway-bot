@@ -91,8 +91,95 @@ const MIME_TYPES: Record<string, string> = {
 
 function sendJson(res: http.ServerResponse, status: number, data: any) {
     const body = JSON.stringify(data);
-    res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.writeHead(status, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-store',
+    });
     res.end(body);
+}
+
+const rateBuckets = new Map<string, number[]>();
+
+function getClientIp(req: http.IncomingMessage): string {
+    const xff = req.headers['x-forwarded-for'];
+    if (typeof xff === 'string' && xff.trim()) {
+        return xff.split(',')[0].trim();
+    }
+    return req.socket?.remoteAddress || 'unknown';
+}
+
+function checkRateLimit(key: string, maxRequests: number, windowMs = 60_000): boolean {
+    const now = Date.now();
+    const list = (rateBuckets.get(key) || []).filter((ts) => now - ts < windowMs);
+    if (list.length >= maxRequests) {
+        rateBuckets.set(key, list);
+        return false;
+    }
+    list.push(now);
+    rateBuckets.set(key, list);
+    if (rateBuckets.size > 5000) {
+        for (const [k, vals] of rateBuckets) {
+            if (!vals.length || now - vals[vals.length - 1] > windowMs) rateBuckets.delete(k);
+        }
+    }
+    return true;
+}
+
+function applySecurityHeaders(res: http.ServerResponse, isHttps: boolean) {
+    res.setHeader(
+        'Content-Security-Policy',
+        [
+            "default-src 'self'",
+            "script-src 'self'",
+            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+            "font-src 'self' https://fonts.gstatic.com",
+            "img-src 'self' https: data: blob:",
+            "connect-src 'self'",
+            "frame-ancestors 'none'",
+            "base-uri 'self'",
+            "form-action 'self' https://discord.com",
+        ].join('; ')
+    );
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+    res.setHeader('X-XSS-Protection', '0');
+    if (isHttps) {
+        res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+    }
+}
+
+function hasValidImageMagicBytes(buf: Buffer, mime: string): boolean {
+    if (buf.length < 12) return false;
+    if (mime === 'image/png') {
+        return buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47;
+    }
+    if (mime === 'image/jpeg' || mime === 'image/jpg') {
+        return buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
+    }
+    if (mime === 'image/gif') {
+        return buf[0] === 0x47 && buf[1] === 0x49 && buf[2] === 0x46 && buf[3] === 0x38;
+    }
+    if (mime === 'image/webp') {
+        return buf.subarray(0, 4).toString('ascii') === 'RIFF' && buf.subarray(8, 12).toString('ascii') === 'WEBP';
+    }
+    return false;
+}
+
+function isSameOrigin(req: http.IncomingMessage): boolean {
+    const origin = req.headers.origin;
+    if (!origin) return true; // non-CORS same-origin curl / navigation
+    try {
+        const originHost = new URL(origin).host.toLowerCase();
+        const reqHost = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim().toLowerCase();
+        if (reqHost && originHost === reqHost) return true;
+        const dashUrl = process.env.DASHBOARD_URL;
+        if (dashUrl && new URL(dashUrl).host.toLowerCase() === originHost) return true;
+        return false;
+    } catch {
+        return false;
+    }
 }
 
 function readJsonBody(req: http.IncomingMessage, maxBytes = 1_000_000): Promise<any> {
@@ -210,7 +297,33 @@ function startDashboardServer(client: any) {
             const clientId = process.env.DISCORD_CLIENT_ID || process.env.DISCORD_APPLICATION_ID || client.user?.id || '';
             const clientSecret = (process.env.DISCORD_CLIENT_SECRET || '').trim();
             const redirectUri = (process.env.OAUTH_REDIRECT_URI || `http://${host}:${port}/auth/callback`).trim();
+            const isHttps = /^https:\/\//i.test(redirectUri);
             const oauthConfigured = Boolean(clientId && clientSecret);
+
+            // Apply strict security headers to every response
+            applySecurityHeaders(res, isHttps);
+
+            // Reject invalid HTTP methods early
+            if (!['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE'].includes(method)) {
+                return sendJson(res, 405, { error: 'Method not allowed.' });
+            }
+
+            // Sliding-window rate limiting per IP
+            const ip = getClientIp(req);
+            if (pathname.startsWith('/auth/') && !checkRateLimit(`auth:${ip}`, 15, 60_000)) {
+                return sendJson(res, 429, { error: 'Çok fazla giriş denemesi. Lütfen 1 dakika bekleyin.' });
+            }
+            if (pathname === '/api/uploads' && method === 'POST' && !checkRateLimit(`upload:${ip}`, 15, 60_000)) {
+                return sendJson(res, 429, { error: 'Çok fazla görsel yükleme isteği. Lütfen 1 dakika bekleyin.' });
+            }
+            if (pathname.startsWith('/api/') && !checkRateLimit(`api:${ip}`, 120, 60_000)) {
+                return sendJson(res, 429, { error: 'İstek limiti aşıldı. Lütfen biraz bekleyin.' });
+            }
+
+            // CSRF Origin guard for state-changing requests
+            if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(method) && !isSameOrigin(req)) {
+                return sendJson(res, 403, { error: 'Geçersiz istek kaynağı (CSRF koruması).' });
+            }
 
             // ─────────── OAUTH2 ROUTES ───────────
             if (pathname === '/auth/login' && method === 'GET') {
@@ -384,6 +497,9 @@ function startDashboardServer(client: any) {
                 const buffer = Buffer.from(match[2], 'base64');
                 if (buffer.length > 8 * 1024 * 1024) {
                     return sendJson(res, 400, { error: 'Görsel boyutu en fazla 8 MB olabilir.' });
+                }
+                if (!hasValidImageMagicBytes(buffer, mime)) {
+                    return sendJson(res, 400, { error: 'Geçersiz veya bozuk görsel dosyası.' });
                 }
                 const fileName = `${crypto.randomBytes(12).toString('hex')}${ext}`;
                 fs.writeFileSync(path.join(uploadsDir, fileName), buffer);
@@ -945,7 +1061,7 @@ function startDashboardServer(client: any) {
         } catch (err: any) {
             console.error('Dashboard hatası:', err);
             if (!res.headersSent) {
-                sendJson(res, 500, { error: err?.message || 'Sunucu hatası.' });
+                sendJson(res, 500, { error: 'Beklenmeyen bir sunucu hatası oluştu.' });
             }
         }
     });

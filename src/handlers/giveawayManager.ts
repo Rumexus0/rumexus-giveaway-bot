@@ -56,6 +56,7 @@ class GiveawayManager {
         for (const [key, val] of this.pendingCaptchas) {
             if (now > val.expiresAt) this.pendingCaptchas.delete(key);
         }
+        try { giveawayDb.cleanupExpiredSessions(now); } catch {}
         const due = giveawayDb.getDueRoleRemovals(now);
         for (const item of due) {
             try {

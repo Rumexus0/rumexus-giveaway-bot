@@ -585,6 +585,10 @@ class GiveawayHandler {
         this.db.prepare(`DELETE FROM dashboard_sessions WHERE sid = ?`).run(sid);
     }
 
+    cleanupExpiredSessions(now = Date.now()) {
+        return this.db.prepare(`DELETE FROM dashboard_sessions WHERE expires_at <= ?`).run(now).changes;
+    }
+
     // ─────────── PERSISTENT WINNER ROLE REMOVALS ───────────
     addRoleRemoval(guildId: string, userId: string, roleId: string, removeAt: number) {
         this.db.prepare(`INSERT INTO winner_role_removals (guild_id, user_id, role_id, remove_at) VALUES (?, ?, ?, ?)`).run(guildId, userId, roleId, removeAt);
