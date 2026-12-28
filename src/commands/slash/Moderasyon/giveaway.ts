@@ -426,7 +426,7 @@ export = {
 
             const embed = new EmbedBuilder()
                 .setColor('#2B2D31')
-                .setTitle(`🎉 Aktif Çekilişler (${active.length})`)
+                .setTitle(`Aktif Çekilişler (${active.length})`)
                 .setDescription(list)
                 .setTimestamp();
 

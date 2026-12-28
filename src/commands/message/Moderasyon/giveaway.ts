@@ -34,7 +34,7 @@ export = {
         if (!sub) {
             const embed = new EmbedBuilder()
                 .setColor('#5865F2')
-                .setTitle('🎉 Çekiliş Komutları')
+                .setTitle('Çekiliş Komutları')
                 .setDescription([
                     `**\`${prefix}giveaway <süre> <kazanan> <ödül>\`**`,
                     '> Yeni bir çekiliş oluşturur (Hızlı kullanım)',
@@ -222,7 +222,7 @@ export = {
                     if (msg) {
                         const cancelledEmbed = new EmbedBuilder()
                             .setColor('#ED4245')
-                            .setTitle('🎉 ÇEKİLİŞ İPTAL EDİLDİ')
+                            .setTitle('ÇEKİLİŞ İPTAL EDİLDİ')
                             .setDescription(`~~**${giveaway.prize}**~~\n\nBu çekiliş ${message.author} tarafından iptal edildi.`)
                             .setTimestamp();
 
@@ -255,7 +255,7 @@ export = {
 
             const embed = new EmbedBuilder()
                 .setColor('#5865F2')
-                .setTitle(`🎉 Aktif Çekilişler (${active.length})`)
+                .setTitle(`Aktif Çekilişler (${active.length})`)
                 .setDescription(list)
                 .setTimestamp();
 

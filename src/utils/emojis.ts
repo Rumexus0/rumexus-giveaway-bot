@@ -29,6 +29,10 @@ const FALLBACKS: Record<string, string> = {
     CANCEL: '✖️',
     LEAVE: '🚪',
     SAD: '😔',
+    SETTINGS: '⚙️',
+    BOLT: '⚡',
+    SPARKLE: '✨',
+    LOCK: '🔐',
 };
 
 const PORTAL_NAMES: Record<string, string> = {
@@ -52,6 +56,10 @@ const PORTAL_NAMES: Record<string, string> = {
     CANCEL: 'gw_cancel',
     LEAVE: 'gw_leave',
     SAD: 'gw_sad',
+    SETTINGS: 'gw_settings',
+    BOLT: 'gw_bolt',
+    SPARKLE: 'gw_sparkle',
+    LOCK: 'gw_lock',
 };
 
 // Discord Developer Portal'dan yüklenen canlı emoji önbelleği (name -> "<:name:id>")

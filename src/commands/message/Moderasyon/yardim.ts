@@ -21,44 +21,33 @@ export = {
 
         const embed = new EmbedBuilder()
             .setColor('#5865F2')
-            .setTitle(isEn ? '🎉 Rumexus Giveaway — Help Menu' : '🎉 Rumexus Giveaway — Yardım Menüsü')
-            .setDescription(
+            .setTitle(isEn ? 'Rumexus Giveaway — Help Menu' : 'Rumexus Giveaway — Yardım Menüsü')
+            .setDescription([
                 isEn
                     ? `${getEmojis('PARTY')} Create customizable giveaways with Discord commands or the web dashboard.`
-                    : `${getEmojis('PARTY')} Discord komutlarıyla veya web panelden tamamen özelleştirilebilir çekilişler oluşturun.`
-            )
-            .addFields(
-                {
-                    name: isEn ? '⚡ Quick Prefix Commands' : '⚡ Hızlı Mesaj Komutları',
-                    value: [
-                        `\`${prefix}giveaway <süre> <kazanan> <ödül>\` — ${isEn ? 'Quick giveaway' : 'Hızlı çekiliş başlatır'}`,
-                        `\`${prefix}giveaway bitir <MesajID>\` — ${isEn ? 'End early' : 'Çekilişi erken bitirir'}`,
-                        `\`${prefix}giveaway reroll <MesajID> [sayı]\` — ${isEn ? 'Pick new winners' : 'Yeni kazanan seçer'}`,
-                        `\`${prefix}giveaway iptal <MesajID>\` — ${isEn ? 'Cancel giveaway' : 'Çekilişi iptal eder'}`,
-                        `\`${prefix}giveaway liste\` — ${isEn ? 'Active giveaways' : 'Aktif çekilişleri listeler'}`,
-                        `\`${prefix}giveaway sil <MesajID>\` — ${isEn ? 'Delete giveaway' : 'Çekiliş kaydını siler'}`,
-                        `\`${prefix}gw\` / \`${prefix}çekiliş\` — ${isEn ? 'Command aliases' : 'Kısa kullanım'}`,
-                    ].join('\n'),
-                },
-                {
-                    name: isEn ? '🛠️ Slash Commands' : '🛠️ Slash Komutları',
-                    value: [
-                        '`/giveaway create` — ' + (isEn ? 'Advanced giveaway (image, roles, colors, DM)' : 'Gelişmiş çekiliş (görsel, roller, renkler, DM)'),
-                        '`/giveaway edit` — ' + (isEn ? 'Edit active giveaway' : 'Aktif çekilişi düzenler'),
-                        '`/giveaway end` — ' + (isEn ? 'End early' : 'Erken bitirir'),
-                        '`/giveaway reroll` — ' + (isEn ? 'Reroll winners' : 'Yeni kazanan seçer'),
-                        '`/giveaway cancel` / `delete` / `list`',
-                    ].join('\n'),
-                },
-                {
-                    name: isEn ? '✨ Web Dashboard Features' : '✨ Web Panel Özellikleri',
-                    value: [
-                        `${getEmojis('SETTINGS')} ${isEn ? 'Scheduled giveaways, templates, logger, TR/EN language' : 'Zamanlanmış çekiliş, şablonlar, log sistemi, TR/EN dil'}`,
-                        `${getEmojis('INFO')} ${isEn ? 'Captcha, Drop mode, Secret code, Min/Max entries, Winner thread' : 'Captcha, Drop modu, Gizli kod, Min/Maks katılım, Kazanan konusu'}`,
-                        `${getEmojis('LINK')} [Web Paneli Aç](${DASHBOARD_URL})`,
-                    ].join('\n'),
-                }
-            )
+                    : `${getEmojis('PARTY')} Discord komutlarıyla veya web panelden tamamen özelleştirilebilir çekilişler oluşturun.`,
+                '',
+                `${getEmojis('BOLT')} **${isEn ? 'Quick Prefix Commands' : 'Hızlı Mesaj Komutları'}**`,
+                `\`${prefix}giveaway <süre> <kazanan> <ödül>\` — ${isEn ? 'Quick giveaway' : 'Hızlı çekiliş başlatır'}`,
+                `\`${prefix}giveaway bitir <MesajID>\` — ${isEn ? 'End early' : 'Çekilişi erken bitirir'}`,
+                `\`${prefix}giveaway reroll <MesajID> [sayı]\` — ${isEn ? 'Pick new winners' : 'Yeni kazanan seçer'}`,
+                `\`${prefix}giveaway iptal <MesajID>\` — ${isEn ? 'Cancel giveaway' : 'Çekilişi iptal eder'}`,
+                `\`${prefix}giveaway liste\` — ${isEn ? 'Active giveaways' : 'Aktif çekilişleri listeler'}`,
+                `\`${prefix}giveaway sil <MesajID>\` — ${isEn ? 'Delete giveaway' : 'Çekiliş kaydını siler'}`,
+                `\`${prefix}gw\` / \`${prefix}çekiliş\` — ${isEn ? 'Command aliases' : 'Kısa kullanım'}`,
+                '',
+                `${getEmojis('EDIT')} **${isEn ? 'Slash Commands' : 'Slash Komutları'}**`,
+                '`/giveaway create` — ' + (isEn ? 'Advanced giveaway (image, roles, colors, DM)' : 'Gelişmiş çekiliş (görsel, roller, renkler, DM)'),
+                '`/giveaway edit` — ' + (isEn ? 'Edit active giveaway' : 'Aktif çekilişi düzenler'),
+                '`/giveaway end` — ' + (isEn ? 'End early' : 'Erken bitirir'),
+                '`/giveaway reroll` — ' + (isEn ? 'Reroll winners' : 'Yeni kazanan seçer'),
+                '`/giveaway cancel` / `delete` / `list`',
+                '',
+                `${getEmojis('SPARKLE')} **${isEn ? 'Web Dashboard Features' : 'Web Panel Özellikleri'}**`,
+                `${getEmojis('SETTINGS')} ${isEn ? 'Scheduled giveaways, templates, logger, TR/EN language' : 'Zamanlanmış çekiliş, şablonlar, log sistemi, TR/EN dil'}`,
+                `${getEmojis('INFO')} ${isEn ? 'Captcha, Drop mode, Secret code, Min/Max entries, Winner thread' : 'Captcha, Drop modu, Gizli kod, Min/Maks katılım, Kazanan konusu'}`,
+                `${getEmojis('LINK')} [${isEn ? 'Open Web Dashboard' : 'Web Paneli Aç'}](${DASHBOARD_URL})`,
+            ].join('\n'))
             .setFooter({ text: `Rumexus Giveaway • Prefix: ${prefix}` })
             .setTimestamp();
 

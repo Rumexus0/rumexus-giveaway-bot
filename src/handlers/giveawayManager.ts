@@ -545,8 +545,8 @@ class GiveawayManager {
             );
             return interaction.reply({
                 content: isEn
-                    ? `🔐 **Verification:** Pick the correct answer to enter (60s):\n**${a} + ${b} = ?**`
-                    : `🔐 **Doğrulama:** Çekilişe katılmak için doğru cevabı seçin (60 sn):\n**${a} + ${b} = ?**`,
+                    ? `${getEmojis('LOCK')} **Verification:** Pick the correct answer to enter (60s):\n**${a} + ${b} = ?**`
+                    : `${getEmojis('LOCK')} **Doğrulama:** Çekilişe katılmak için doğru cevabı seçin (60 sn):\n**${a} + ${b} = ?**`,
                 components: [row],
                 flags: 64,
             });
@@ -697,8 +697,8 @@ class GiveawayManager {
         const list = entries.slice(0, 30).map((e: any, i: any) => `${i + 1}. <@${e.user_id}> — **${e.entries}** katılım hakkı`).join('\n');
         const embed = new EmbedBuilder()
             .setColor('#2B2D31')
-            .setTitle(`👥 Katılımcılar — ${gw.prize}`)
-            .setDescription(list + (entries.length > 30 ? `\n\n... ve ${entries.length - 30} kişi daha` : ''))
+            .setTitle(`Katılımcılar — ${gw.prize}`)
+            .setDescription(`${getEmojis('USERS')} ` + list + (entries.length > 30 ? `\n\n... ve ${entries.length - 30} kişi daha` : ''))
             .setFooter({ text: `Toplam: ${entries.length} katılımcı` })
             .setTimestamp();
 
