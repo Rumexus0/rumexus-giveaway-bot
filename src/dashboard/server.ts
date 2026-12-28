@@ -336,16 +336,18 @@ function startDashboardServer(client: any) {
             }
 
             // Public read for bot branding avatar & banner
-            if (pathname === '/api/bot-avatar' && method === 'GET') {
+            if (pathname === '/api/bot-avatar' && (method === 'GET' || method === 'HEAD')) {
                 const avatarFile = path.join(process.cwd(), 'assets', 'bot-avatar.png');
                 if (!fs.existsSync(avatarFile)) return sendJson(res, 404, { error: 'Avatar bulunamadı.' });
                 res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=3600' });
+                if (method === 'HEAD') return res.end();
                 return fs.createReadStream(avatarFile).pipe(res);
             }
-            if (pathname === '/api/bot-banner' && method === 'GET') {
+            if (pathname === '/api/bot-banner' && (method === 'GET' || method === 'HEAD')) {
                 const bannerFile = path.join(process.cwd(), 'assets', 'bot-banner.png');
                 if (!fs.existsSync(bannerFile)) return sendJson(res, 404, { error: 'Banner bulunamadı.' });
                 res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=3600' });
+                if (method === 'HEAD') return res.end();
                 return fs.createReadStream(bannerFile).pipe(res);
             }
 
