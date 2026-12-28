@@ -335,12 +335,18 @@ function startDashboardServer(client: any) {
                 });
             }
 
-            // Public read for bot branding avatar
+            // Public read for bot branding avatar & banner
             if (pathname === '/api/bot-avatar' && method === 'GET') {
                 const avatarFile = path.join(process.cwd(), 'assets', 'bot-avatar.png');
                 if (!fs.existsSync(avatarFile)) return sendJson(res, 404, { error: 'Avatar bulunamadı.' });
                 res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=3600' });
                 return fs.createReadStream(avatarFile).pipe(res);
+            }
+            if (pathname === '/api/bot-banner' && method === 'GET') {
+                const bannerFile = path.join(process.cwd(), 'assets', 'bot-banner.png');
+                if (!fs.existsSync(bannerFile)) return sendJson(res, 404, { error: 'Banner bulunamadı.' });
+                res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=3600' });
+                return fs.createReadStream(bannerFile).pipe(res);
             }
 
             // Public read for uploaded preview images

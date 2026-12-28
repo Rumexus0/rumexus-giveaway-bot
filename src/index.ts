@@ -9,6 +9,7 @@ import {
 import GiveawayManager = require('./handlers/giveawayManager');
 import giveawaySlashCommand = require('./commands/slash/Moderasyon/giveaway');
 import giveawayMessageCommand = require('./commands/message/Moderasyon/giveaway');
+import helpMessageCommand = require('./commands/message/Moderasyon/yardim');
 import EMOJIS = require('./utils/emojis');
 import { startDashboardServer } from './dashboard/server';
 
@@ -144,6 +145,19 @@ client.on(Events.MessageCreate, async (message: any) => {
     const args = message.content.slice(PREFIX.length).trim().split(/\s+/);
     const commandName = args.shift()?.toLowerCase();
     if (!commandName) return;
+
+    const isHelpCmd =
+        commandName === helpMessageCommand.name ||
+        helpMessageCommand.aliases.includes(commandName);
+
+    if (isHelpCmd) {
+        try {
+            await helpMessageCommand.execute(message);
+        } catch (error) {
+            console.error('Yardım komutu hatası:', error);
+        }
+        return;
+    }
 
     const isGiveawayCmd =
         commandName === giveawayMessageCommand.name ||
