@@ -14,7 +14,7 @@ export = {
     async execute(message: any, args: any) {
         // Yetki kontrolü (ManageGuild veya panelden ayarlanan Oluşturucu/Yönetici rolleri)
         const firstArg = args[0]?.toLowerCase();
-        const reqLevel = ['bitir', 'end', 'iptal', 'cancel', 'sil', 'delete'].includes(firstArg) ? 'manager' : 'creator';
+        const reqLevel = ['bitir', 'end', 'iptal', 'cancel', 'sil', 'delete', 'log'].includes(firstArg) ? 'manager' : 'creator';
         if (!giveawayDb.hasGiveawayPermission(message.member, message.guild.id, reqLevel)) {
             return message.reply(`${EMOJIS.ERROR} Bu komutu kullanmak için **Sunucuyu Yönet** yetkisine veya ayarlanmış çekiliş rolüne ihtiyacınız var.`);
         }
@@ -24,7 +24,7 @@ export = {
         let sub = args[0]?.toLowerCase();
 
         // Kısayol kontrolü: Eğer komut alt seçeneklerden biri değilse ama geçerli bir süreyse, 'oluştur' varsay.
-        if (sub && !['oluştur', 'olustur', 'start', 'create', 'bitir', 'end', 'reroll', 'liste', 'list', 'sil', 'delete', 'iptal', 'cancel'].includes(sub)) {
+        if (sub && !['oluştur', 'olustur', 'start', 'create', 'bitir', 'end', 'reroll', 'liste', 'list', 'sil', 'delete', 'iptal', 'cancel', 'log'].includes(sub)) {
             if ((ms(sub as any) as unknown as number)) {
                 args.unshift('oluştur');
                 sub = 'oluştur';
@@ -290,6 +290,41 @@ export = {
 
             giveawayDb.deleteGiveaway(giveaway.id);
             message.reply({ embeds: [new EmbedBuilder().setColor('#57F287').setDescription(`${EMOJIS.SUCCESS} Çekiliş silindi.`)] });
+        }
+
+        // ═══════════════════════════════════════════
+        // LOG KANALI AYARLA (.giveaway log #kanal | kapat)
+        // ═══════════════════════════════════════════
+        else if (sub === 'log') {
+            const arg = args[1]?.toLowerCase();
+            const current = giveawayDb.getGuildSettings(message.guild.id);
+            if (!arg) {
+                const status = current.logger_enabled && current.logger_channel_id
+                    ? `<#${current.logger_channel_id}> (Açık)`
+                    : 'Kapalı';
+                return message.reply({
+                    embeds: [new EmbedBuilder().setColor('#5865F2').setDescription(`${EMOJIS.INFO} Mevcut log kanalı: ${status}\nAyarlamak için: \`${prefix}giveaway log #kanal\`\nKapatmak için: \`${prefix}giveaway log kapat\``)],
+                });
+            }
+            if (arg === 'kapat' || arg === 'off' || arg === 'disable') {
+                giveawayDb.saveGuildSettings(message.guild.id, { ...current, logger_enabled: false });
+                return message.reply({ embeds: [new EmbedBuilder().setColor('#ED4245').setDescription(`${EMOJIS.SUCCESS} Log kanalı kapatıldı.`)] });
+            }
+            const channel = message.mentions.channels.first() || message.guild.channels.cache.get(args[1]);
+            if (!channel || !channel.isTextBased()) {
+                return message.reply(`${EMOJIS.ERROR} Geçerli bir metin kanalı etiketleyin. Örnek: \`${prefix}giveaway log #cekilis-log\``);
+            }
+            giveawayDb.saveGuildSettings(message.guild.id, { ...current, logger_enabled: true, logger_channel_id: channel.id });
+            await message.client.giveawayManager.logEvent(
+                message.guild.id,
+                'Log Kanalı Ayarlandı',
+                `**Kanal:** <#${channel.id}>`,
+                '#5865F2',
+                'settings',
+                message.author.id,
+                message.author.tag || message.author.username
+            );
+            return message.reply({ embeds: [new EmbedBuilder().setColor('#57F287').setDescription(`${EMOJIS.SUCCESS} Log kanalı <#${channel.id}> olarak ayarlandı ve aktif edildi.`)] });
         }
 
         else {

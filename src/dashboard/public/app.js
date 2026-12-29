@@ -1301,6 +1301,10 @@
         return 'badge-ended';
       };
 
+      const chOpts = (state.currentGuild.channels || []).map((c) =>
+        `<option value="${esc(c.id)}" ${state.settings?.logger_channel_id === c.id ? 'selected' : ''}>#${esc(c.name)}</option>`
+      ).join('');
+
       const body = `
         <div class="shell-toolbar">
           <h1>${t('logs_title')}</h1>
@@ -1318,6 +1322,17 @@
             <button id="btn-refresh-logs" type="button" class="btn btn-secondary">${t('refresh')}</button>
             <button id="btn-clear-logs" type="button" class="btn btn-danger">${t('logs_clear')}</button>
           </div>
+        </div>
+        <div class="gw-card" style="margin-bottom:18px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <label class="switch"><input id="logs-ch-enabled" type="checkbox" ${state.settings?.logger_enabled ? 'checked' : ''} /><span class="slider"></span></label>
+            <strong>${state.lang === 'en' ? 'Discord Log Channel:' : 'Discord Log Kanalı:'}</strong>
+            <select id="logs-ch-select" style="height:38px;min-width:210px;background:#1a1c22;border:1px solid #32353f;border-radius:8px;padding:0 12px;color:var(--text);">
+              <option value="">${t('select_ch')}</option>
+              ${chOpts}
+            </select>
+          </div>
+          <button id="btn-save-log-ch" type="button" class="btn btn-primary btn-sm">${t('save')}</button>
         </div>
         <div class="data-table-wrap">
           <table class="data-table">
@@ -1351,6 +1366,23 @@
       });
       document.getElementById('btn-refresh-logs').addEventListener('click', () => {
         renderGuildLogs(guildId, filterType);
+      });
+      document.getElementById('btn-save-log-ch').addEventListener('click', async () => {
+        try {
+          const nextSettings = {
+            ...state.settings,
+            logger_enabled: document.getElementById('logs-ch-enabled').checked,
+            logger_channel_id: document.getElementById('logs-ch-select').value || null,
+          };
+          const saved = await api(`/api/guilds/${guildId}/settings`, {
+            method: 'PUT',
+            body: JSON.stringify(nextSettings),
+          });
+          state.settings = saved.settings;
+          toast(state.lang === 'en' ? 'Log channel saved!' : 'Log kanalı kaydedildi!', 'success');
+        } catch (err) {
+          toast(err.message, 'error');
+        }
       });
       document.getElementById('btn-clear-logs').addEventListener('click', async () => {
         if (!confirm(state.lang === 'en' ? 'Clear all logs for this server?' : 'Bu sunucunun tüm logları silinsin mi?')) return;

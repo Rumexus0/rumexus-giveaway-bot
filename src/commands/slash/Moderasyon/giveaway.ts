@@ -64,6 +64,12 @@ export = {
         .addSubcommand(sub =>
             sub.setName('list')
                 .setDescription('Aktif çekilişleri listeler')
+        )
+        .addSubcommand(sub =>
+            sub.setName('log')
+                .setDescription('Çekiliş log kanalını ayarlar veya kapatır')
+                .addChannelOption(opt => opt.setName('channel').setDescription('Logların gönderileceği metin kanalı').addChannelTypes(ChannelType.GuildText))
+                .addBooleanOption(opt => opt.setName('enabled').setDescription('Log sistemini aç/kapat'))
         ),
 
     async execute(interaction: any) {
@@ -431,6 +437,52 @@ export = {
                 .setTimestamp();
 
             await interaction.reply({ embeds: [embed], flags: 64 });
+        }
+
+        // ═══════════════════════════════════════════
+        // LOG
+        // ═══════════════════════════════════════════
+        else if (sub === 'log') {
+            const channel = interaction.options.getChannel('channel');
+            const enabled = interaction.options.getBoolean('enabled');
+            const current = giveawayDb.getGuildSettings(interaction.guild.id);
+
+            if (!channel && enabled === null) {
+                const status = current.logger_enabled && current.logger_channel_id
+                    ? `<#${current.logger_channel_id}> (Açık)`
+                    : 'Kapalı';
+                return interaction.reply({
+                    content: `${EMOJIS.INFO} Mevcut log kanalı: ${status}\nAyarlamak için: \`/giveaway log channel:#kanal\``,
+                    flags: 64,
+                });
+            }
+
+            const nextEnabled = enabled !== null ? enabled : true;
+            const nextChannelId = channel ? channel.id : current.logger_channel_id;
+            giveawayDb.saveGuildSettings(interaction.guild.id, {
+                ...current,
+                logger_enabled: nextEnabled,
+                logger_channel_id: nextChannelId,
+            });
+
+            if (nextEnabled && nextChannelId) {
+                await manager.logEvent(
+                    interaction.guild.id,
+                    'Log Kanalı Ayarlandı',
+                    `**Kanal:** <#${nextChannelId}>`,
+                    '#5865F2',
+                    'settings',
+                    interaction.user.id,
+                    interaction.user.tag || interaction.user.username
+                );
+            }
+
+            return interaction.reply({
+                content: nextEnabled && nextChannelId
+                    ? `${EMOJIS.SUCCESS} Log kanalı <#${nextChannelId}> olarak ayarlandı ve aktif edildi.`
+                    : `${EMOJIS.SUCCESS} Log sistemi kapatıldı.`,
+                flags: 64,
+            });
         }
     }
 };
