@@ -983,6 +983,15 @@ function startDashboardServer(client: any) {
                 } else {
                     await client.giveawayManager.updateGiveawayEmbed(gwId);
                 }
+                await client.giveawayManager.logEvent(
+                    guildId,
+                    'Çekiliş Düzenlendi',
+                    `**Ödül:** ${updated.prize}\n**ID:** \`${gwId}\``,
+                    '#4E8AFF',
+                    'edit',
+                    session!.user.id,
+                    session!.user.username
+                );
                 return sendJson(res, 200, { giveaway: formatGiveaway(giveawayDb.getGiveaway(gwId), client) });
             }
 
@@ -1056,6 +1065,15 @@ function startDashboardServer(client: any) {
                             content: `${getEmojis('REFRESH')} **${gw.prize}** çekilişi yeniden çekildi!\n${getEmojis('CONFETTI')} Yeni Kazanan${newWinners.length > 1 ? 'lar' : ''}: ${mentions}`,
                         }).catch(() => {});
                     }
+                    await client.giveawayManager.logEvent(
+                        guildId,
+                        'Çekiliş Yeniden Çekildi (Reroll)',
+                        `**Ödül:** ${gw.prize}\n**Yeni Kazananlar:** ${newWinners.map((w: string) => `<@${w}>`).join(', ')}`,
+                        '#F0B232',
+                        'reroll',
+                        session!.user.id,
+                        session!.user.username
+                    );
                     return sendJson(res, 200, { giveaway: formatGiveaway(giveawayDb.getGiveaway(gwId), client), winners: newWinners });
                 }
 
@@ -1080,6 +1098,15 @@ function startDashboardServer(client: any) {
                             await msg.edit({ embeds: [embed], components: [row] }).catch(() => {});
                         }
                     }
+                    await client.giveawayManager.logEvent(
+                        guildId,
+                        'Çekiliş İptal Edildi',
+                        `**Ödül:** ${gw.prize}\n**ID:** \`${gwId}\``,
+                        '#ED4245',
+                        'cancel',
+                        session!.user.id,
+                        session!.user.username
+                    );
                     return sendJson(res, 200, { giveaway: formatGiveaway(giveawayDb.getGiveaway(gwId), client) });
                 }
             }

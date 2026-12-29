@@ -1317,7 +1317,10 @@
             <select id="logs-filter" style="height:40px;background:#1c1e24;border:1px solid #2e313a;border-radius:8px;padding:0 12px;color:var(--text);">
               <option value="all" ${filterType === 'all' ? 'selected' : ''}>${t('logs_filter_all')}</option>
               <option value="create" ${filterType === 'create' ? 'selected' : ''}>create</option>
+              <option value="edit" ${filterType === 'edit' ? 'selected' : ''}>edit</option>
               <option value="end" ${filterType === 'end' ? 'selected' : ''}>end</option>
+              <option value="reroll" ${filterType === 'reroll' ? 'selected' : ''}>reroll</option>
+              <option value="cancel" ${filterType === 'cancel' ? 'selected' : ''}>cancel</option>
               <option value="delete" ${filterType === 'delete' ? 'selected' : ''}>delete</option>
               <option value="entry_remove" ${filterType === 'entry_remove' ? 'selected' : ''}>entry_remove</option>
               <option value="schedule" ${filterType === 'schedule' ? 'selected' : ''}>schedule</option>
