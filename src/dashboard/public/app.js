@@ -327,6 +327,7 @@
 
   async function api(url, opts = {}) {
     const res = await fetch(url, {
+      cache: 'no-store',
       headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
       ...opts,
     });
@@ -1301,8 +1302,12 @@
         return 'badge-ended';
       };
 
-      const chOpts = (state.currentGuild.channels || []).map((c) =>
-        `<option value="${esc(c.id)}" ${state.settings?.logger_channel_id === c.id ? 'selected' : ''}>#${esc(c.name)}</option>`
+      const rawLogId = state.settings?.logger_channel_id ? String(state.settings.logger_channel_id) : '';
+      const hasLogInList = (state.currentGuild.channels || []).some((c) => String(c.id) === rawLogId);
+      const chOpts = (rawLogId && !hasLogInList
+        ? `<option value="${esc(rawLogId)}" selected>#${esc(rawLogId)}</option>`
+        : '') + (state.currentGuild.channels || []).map((c) =>
+        `<option value="${esc(c.id)}" ${rawLogId === String(c.id) ? 'selected' : ''}>#${esc(c.name)}</option>`
       ).join('');
 
       const body = `
