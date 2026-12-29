@@ -142,7 +142,10 @@ class GiveawayManager {
                 sc.guild_id,
                 'Zamanlanmış Çekiliş Başladı',
                 `**Ödül:** ${saved.prize}\n**Kanal:** <#${saved.channel_id}>\n**Kazanan:** ${saved.winner_count}`,
-                '#5865F2'
+                '#5865F2',
+                'create',
+                sc.host_id,
+                'Scheduler'
             );
         } catch (err) {
             console.error('Zamanlanmış çekiliş başlatma hatası:', err);
@@ -187,7 +190,18 @@ class GiveawayManager {
     // ═══════════════════════════════════════════
     // ÇEKİLİŞİ BİTİR
     // ═══════════════════════════════════════════
-    async logEvent(guildId: string, title: string, description: string, color = '#5865F2') {
+    async logEvent(
+        guildId: string,
+        title: string,
+        description: string,
+        color = '#5865F2',
+        eventType = 'info',
+        actorId?: string | null,
+        actorName?: string | null
+    ) {
+        try {
+            giveawayDb.addLog(guildId, eventType, title, description, actorId, actorName);
+        } catch {}
         try {
             const gSettings = giveawayDb.getGuildSettings(guildId);
             if (!gSettings.logger_enabled || !gSettings.logger_channel_id) return;
@@ -196,8 +210,11 @@ class GiveawayManager {
             const logEmbed = new EmbedBuilder()
                 .setColor(color as any)
                 .setTitle(title)
-                .setDescription(description)
+                .setDescription(`${getEmojis('INFO')} ${description}`)
                 .setTimestamp();
+            if (actorName) {
+                logEmbed.setFooter({ text: `${actorName}` });
+            }
             await logCh.send({ embeds: [logEmbed] }).catch(() => {});
         } catch {}
     }
@@ -418,7 +435,10 @@ class GiveawayManager {
                         `**${gSettings.language === 'en' ? 'Participants' : 'Katılımcı'}:** ${entryCount}`,
                         `**${gSettings.language === 'en' ? 'Winners' : 'Kazananlar'}:** ${winnerMentions}`,
                     ].join('\n'),
-                    '#3BA55D'
+                    '#3BA55D',
+                    'end',
+                    null,
+                    'System'
                 );
             }
         } catch (error: any) {
@@ -759,6 +779,15 @@ class GiveawayManager {
         const removed = giveawayDb.removeEntry(giveawayId, userId);
         if (removed) {
             this.updateGiveawayEmbed(giveawayId); // Katılımcı sayısı değiştiği için güncelle
+            await this.logEvent(
+                gw.guild_id,
+                'Katılımcı Çıkarıldı',
+                `**Ödül:** ${gw.prize}\n**Kullanıcı:** <@${userId}> (\`${userId}\`)`,
+                '#F0B232',
+                'entry_remove',
+                interaction.user?.id,
+                interaction.user?.tag || interaction.user?.username
+            );
             return interaction.reply({ content: `${EMOJIS.SUCCESS} <@${userId}> adlı kullanıcı çekilişten başarıyla çıkarıldı.`, flags: 64 });
         } else {
             return interaction.reply({ content: `${EMOJIS.ERROR} Bu ID'ye sahip bir kullanıcı çekilişte bulunamadı.`, flags: 64 });

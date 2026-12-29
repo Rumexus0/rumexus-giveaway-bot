@@ -31,6 +31,16 @@
       nav_templates: 'Çekiliş Şablonları',
       nav_schedules: 'Zamanlanmış',
       nav_settings: 'Ayarlar',
+      nav_logs: 'Loglar',
+      logs_title: 'İşlem Logları',
+      logs_empty: 'Henüz kayıtlı log bulunmuyor.',
+      logs_clear: 'Logları Temizle',
+      logs_cleared: 'Loglar temizlendi.',
+      logs_filter_all: 'Tüm Olaylar',
+      th_time: 'Zaman',
+      th_event: 'Olay',
+      th_detail: 'Detay',
+      th_actor: 'Yapan',
       grp_giveaways: 'Çekilişler',
       grp_server: 'Sunucu',
       login_btn: 'Giriş Yap',
@@ -146,6 +156,16 @@
       nav_templates: 'Templates',
       nav_schedules: 'Schedules',
       nav_settings: 'Settings',
+      nav_logs: 'Logs',
+      logs_title: 'Audit Logs',
+      logs_empty: 'No log entries recorded yet.',
+      logs_clear: 'Clear Logs',
+      logs_cleared: 'Logs cleared.',
+      logs_filter_all: 'All Events',
+      th_time: 'Time',
+      th_event: 'Event',
+      th_detail: 'Details',
+      th_actor: 'Actor',
       grp_giveaways: 'Giveaways',
       grp_server: 'Server',
       login_btn: 'Login',
@@ -663,6 +683,10 @@
             <a href="#/dashboard/${gid}/settings" class="sidebar-link ${section === 'settings' ? 'active' : ''}">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
               ${t('nav_settings')}
+            </a>
+            <a href="#/dashboard/${gid}/logs" class="sidebar-link ${section === 'logs' ? 'active' : ''}">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+              ${t('nav_logs')}
             </a>
             <a href="#/status" class="sidebar-link">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
@@ -1261,6 +1285,84 @@
     }
   }
 
+  // ─────────── VIEW: AUDIT LOGS ───────────
+  async function renderGuildLogs(guildId, filterType = 'all') {
+    app.classList.add('shell-mode');
+    setActiveNav('servers');
+    app.innerHTML = `<div class="loading-state" style="margin:32px">${state.lang === 'en' ? 'Loading logs...' : 'Loglar yükleniyor...'}</div>`;
+    try {
+      await loadGuildContext(guildId);
+      const data = await api(`/api/guilds/${guildId}/logs?type=${encodeURIComponent(filterType)}&limit=100`);
+      const logs = data.logs || [];
+
+      const badgeClass = (tp) => {
+        if (tp === 'end' || tp === 'create') return 'badge-active';
+        if (tp === 'delete' || tp === 'cancel') return 'badge-cancelled';
+        return 'badge-ended';
+      };
+
+      const body = `
+        <div class="shell-toolbar">
+          <h1>${t('logs_title')}</h1>
+          <div class="shell-toolbar-right">
+            <select id="logs-filter" style="height:40px;background:#1c1e24;border:1px solid #2e313a;border-radius:8px;padding:0 12px;color:var(--text);">
+              <option value="all" ${filterType === 'all' ? 'selected' : ''}>${t('logs_filter_all')}</option>
+              <option value="create" ${filterType === 'create' ? 'selected' : ''}>create</option>
+              <option value="end" ${filterType === 'end' ? 'selected' : ''}>end</option>
+              <option value="delete" ${filterType === 'delete' ? 'selected' : ''}>delete</option>
+              <option value="entry_remove" ${filterType === 'entry_remove' ? 'selected' : ''}>entry_remove</option>
+              <option value="schedule" ${filterType === 'schedule' ? 'selected' : ''}>schedule</option>
+              <option value="template" ${filterType === 'template' ? 'selected' : ''}>template</option>
+              <option value="settings" ${filterType === 'settings' ? 'selected' : ''}>settings</option>
+            </select>
+            <button id="btn-refresh-logs" type="button" class="btn btn-secondary">${t('refresh')}</button>
+            <button id="btn-clear-logs" type="button" class="btn btn-danger">${t('logs_clear')}</button>
+          </div>
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>${t('th_time')}</th><th>${t('th_event')}</th><th>${t('th_detail')}</th><th>${t('th_actor')}</th></tr>
+            </thead>
+            <tbody>
+              ${logs.length === 0
+                ? `<tr><td colspan="4" class="table-empty">${t('logs_empty')}</td></tr>`
+                : logs.map((l) => `
+                  <tr>
+                    <td class="mono" style="white-space:nowrap">${esc(new Date(l.created_at).toLocaleString(state.lang === 'en' ? 'en-US' : 'tr-TR'))}</td>
+                    <td><span class="badge ${badgeClass(l.event_type)}">${esc(l.event_type)}</span></td>
+                    <td>
+                      <div><strong>${esc(l.title)}</strong></div>
+                      <div class="server-meta">${esc(String(l.description || '').replace(/\*\*/g, '').replace(/\n/g, ' · '))}</div>
+                    </td>
+                    <td class="mono">${esc(l.actor_name || l.actor_id || '-')}</td>
+                  </tr>
+                `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      app.innerHTML = shellWrapper('logs', body);
+      bindSidebarSearch();
+
+      document.getElementById('logs-filter').addEventListener('change', (e) => {
+        renderGuildLogs(guildId, e.target.value);
+      });
+      document.getElementById('btn-refresh-logs').addEventListener('click', () => {
+        renderGuildLogs(guildId, filterType);
+      });
+      document.getElementById('btn-clear-logs').addEventListener('click', async () => {
+        if (!confirm(state.lang === 'en' ? 'Clear all logs for this server?' : 'Bu sunucunun tüm logları silinsin mi?')) return;
+        await api(`/api/guilds/${guildId}/logs`, { method: 'DELETE' });
+        toast(t('logs_cleared'), 'success');
+        renderGuildLogs(guildId, 'all');
+      });
+    } catch (err) {
+      app.innerHTML = `<div class="empty-state">${esc(err.message)}</div>`;
+    }
+  }
+
   // ─────────── VIEW: ALL GIVEAWAYS ───────────
   async function renderAllGiveaways() {
     app.classList.remove('shell-mode');
@@ -1740,6 +1842,8 @@
     if (schMatch) return renderGuildSchedules(schMatch[1]);
     const tplMatch = hash.match(/^#\/dashboard\/(\d+)\/templates$/);
     if (tplMatch) return renderGuildTemplates(tplMatch[1]);
+    const logsMatch = hash.match(/^#\/dashboard\/(\d+)\/logs$/);
+    if (logsMatch) return renderGuildLogs(logsMatch[1]);
     const setMatch = hash.match(/^#\/dashboard\/(\d+)\/settings$/);
     if (setMatch) return renderGuildSettings(setMatch[1]);
     const dashMatch = hash.match(/^#\/dashboard\/(\d+)$/);

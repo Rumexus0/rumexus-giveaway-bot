@@ -183,6 +183,20 @@ class GiveawayHandler {
             `).run();
             this.db.prepare(`CREATE INDEX IF NOT EXISTS idx_role_rem_at ON winner_role_removals (remove_at)`).run();
 
+            this.db.prepare(`
+                CREATE TABLE IF NOT EXISTS giveaway_logs (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    guild_id TEXT NOT NULL,
+                    event_type TEXT NOT NULL,
+                    title TEXT NOT NULL,
+                    description TEXT,
+                    actor_id TEXT,
+                    actor_name TEXT,
+                    created_at INTEGER NOT NULL
+                )
+            `).run();
+            this.db.prepare(`CREATE INDEX IF NOT EXISTS idx_logs_guild ON giveaway_logs (guild_id, created_at DESC)`).run();
+
             // Migration — eski tabloya yeni sütunlar ekle
             const cols = this.db.prepare("PRAGMA table_info(giveaways)").all().map((c: any) => c.name);
             const newCols = {
@@ -600,6 +614,30 @@ class GiveawayHandler {
 
     deleteRoleRemoval(id: number) {
         this.db.prepare(`DELETE FROM winner_role_removals WHERE id = ?`).run(id);
+    }
+
+    // ─────────── GIVEAWAY AUDIT LOGS ───────────
+    addLog(guildId: string, eventType: string, title: string, description: string, actorId?: string | null, actorName?: string | null) {
+        this.db.prepare(`
+            INSERT INTO giveaway_logs (guild_id, event_type, title, description, actor_id, actor_name, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+        `).run(guildId, eventType || 'info', title, description || '', actorId || null, actorName || null, Date.now());
+    }
+
+    getLogs(guildId: string, eventType?: string | null, limit = 100) {
+        const safeLimit = Math.min(250, Math.max(1, Number(limit) || 100));
+        if (eventType && eventType !== 'all') {
+            return this.db
+                .prepare(`SELECT * FROM giveaway_logs WHERE guild_id = ? AND event_type = ? ORDER BY created_at DESC LIMIT ?`)
+                .all(guildId, eventType, safeLimit);
+        }
+        return this.db
+            .prepare(`SELECT * FROM giveaway_logs WHERE guild_id = ? ORDER BY created_at DESC LIMIT ?`)
+            .all(guildId, safeLimit);
+    }
+
+    clearLogs(guildId: string) {
+        return this.db.prepare(`DELETE FROM giveaway_logs WHERE guild_id = ?`).run(guildId).changes;
     }
 
     hasGiveawayPermission(member: any, guildId: string, level: 'creator' | 'manager' = 'manager'): boolean {

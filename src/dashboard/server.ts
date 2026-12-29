@@ -590,6 +590,18 @@ function startDashboardServer(client: any) {
                 });
             }
 
+            // GET / DELETE /api/guilds/:guildId/logs
+            const logsMatch = pathname.match(/^\/api\/guilds\/(\d+)\/logs$/);
+            if (logsMatch && method === 'GET') {
+                const eventType = url.searchParams.get('type') || 'all';
+                const limit = Number(url.searchParams.get('limit')) || 100;
+                return sendJson(res, 200, { logs: giveawayDb.getLogs(logsMatch[1], eventType, limit) });
+            }
+            if (logsMatch && method === 'DELETE') {
+                const deleted = giveawayDb.clearLogs(logsMatch[1]);
+                return sendJson(res, 200, { ok: true, deleted });
+            }
+
             // GET / PUT /api/guilds/:guildId/settings
             const settingsMatch = pathname.match(/^\/api\/guilds\/(\d+)\/settings$/);
             if (settingsMatch && method === 'GET') {
@@ -598,6 +610,15 @@ function startDashboardServer(client: any) {
             if (settingsMatch && (method === 'PUT' || method === 'PATCH')) {
                 const body = await readJsonBody(req);
                 const saved = giveawayDb.saveGuildSettings(settingsMatch[1], body);
+                await client.giveawayManager.logEvent(
+                    settingsMatch[1],
+                    'Sunucu Ayarları Güncellendi',
+                    `**Dil:** ${saved.language.toUpperCase()} | **Captcha:** ${saved.require_captcha ? 'Açık' : 'Kapalı'} | **Logger:** ${saved.logger_enabled ? 'Açık' : 'Kapalı'}`,
+                    '#5865F2',
+                    'settings',
+                    session!.user.id,
+                    session!.user.username
+                );
                 return sendJson(res, 200, { settings: saved });
             }
 
@@ -687,6 +708,15 @@ function startDashboardServer(client: any) {
                     }
                 );
                 client.giveawayManager.scheduleStart(created);
+                await client.giveawayManager.logEvent(
+                    guildId,
+                    'Zamanlanmış Çekiliş Oluşturuldu',
+                    `**Ödül:** ${created.prize}\n**Kanal:** <#${created.channel_id}>`,
+                    '#5865F2',
+                    'schedule',
+                    session!.user.id,
+                    session!.user.username
+                );
                 return sendJson(res, 201, { schedule: created });
             }
 
@@ -700,6 +730,17 @@ function startDashboardServer(client: any) {
                     client.giveawayManager.scheduleTimers.delete(scId);
                 }
                 const ok = giveawayDb.deleteScheduledGiveaway(guildId, scId);
+                if (ok) {
+                    await client.giveawayManager.logEvent(
+                        guildId,
+                        'Zamanlanmış Çekiliş Silindi',
+                        `**ID:** \`${scId}\``,
+                        '#ED4245',
+                        'schedule',
+                        session!.user.id,
+                        session!.user.username
+                    );
+                }
                 return sendJson(res, 200, { ok });
             }
 
@@ -714,6 +755,15 @@ function startDashboardServer(client: any) {
                     return sendJson(res, 400, { error: 'Şablon adı zorunludur.' });
                 }
                 const created = giveawayDb.createTemplate(tplListMatch[1], body);
+                await client.giveawayManager.logEvent(
+                    tplListMatch[1],
+                    'Çekiliş Şablonu Oluşturuldu',
+                    `**Şablon:** ${created.name}`,
+                    '#5865F2',
+                    'template',
+                    session!.user.id,
+                    session!.user.username
+                );
                 return sendJson(res, 201, { template: created });
             }
 
@@ -721,6 +771,17 @@ function startDashboardServer(client: any) {
             const tplDelMatch = pathname.match(/^\/api\/guilds\/(\d+)\/templates\/(\d+)$/);
             if (tplDelMatch && method === 'DELETE') {
                 const ok = giveawayDb.deleteTemplate(tplDelMatch[1], parseInt(tplDelMatch[2], 10));
+                if (ok) {
+                    await client.giveawayManager.logEvent(
+                        tplDelMatch[1],
+                        'Çekiliş Şablonu Silindi',
+                        `**ID:** \`${tplDelMatch[2]}\``,
+                        '#ED4245',
+                        'template',
+                        session!.user.id,
+                        session!.user.username
+                    );
+                }
                 return sendJson(res, 200, { ok });
             }
 
@@ -834,8 +895,11 @@ function startDashboardServer(client: any) {
                 await manager.logEvent(
                     guildId,
                     'Yeni Çekiliş Oluşturuldu',
-                    `**Ödül:** ${saved.prize}\n**Kanal:** <#${saved.channel_id}>\n**Kazanan:** ${saved.winner_count}\n**Oluşturan:** Dashboard`,
-                    '#5865F2'
+                    `**Ödül:** ${saved.prize}\n**Kanal:** <#${saved.channel_id}>\n**Kazanan:** ${saved.winner_count}`,
+                    '#5865F2',
+                    'create',
+                    session!.user.id,
+                    session!.user.username
                 );
 
                 return sendJson(res, 201, { giveaway: formatGiveaway(saved, client) });
@@ -951,7 +1015,15 @@ function startDashboardServer(client: any) {
                         }
                     }
                 }
-                await manager.logEvent(guildId, 'Çekiliş Silindi', `**Ödül:** ${gw.prize}\n**ID:** \`${gwId}\``, '#ED4245');
+                await manager.logEvent(
+                    guildId,
+                    'Çekiliş Silindi',
+                    `**Ödül:** ${gw.prize}\n**ID:** \`${gwId}\``,
+                    '#ED4245',
+                    'delete',
+                    session!.user.id,
+                    session!.user.username
+                );
                 return sendJson(res, 200, { ok: true });
             }
 
@@ -1041,7 +1113,18 @@ function startDashboardServer(client: any) {
                 const gw = giveawayDb.getGiveaway(gwId);
                 if (!gw || gw.guild_id !== guildId) return sendJson(res, 404, { error: 'Çekiliş bulunamadı.' });
                 const removed = giveawayDb.removeEntry(gwId, userId);
-                if (removed) await client.giveawayManager.updateGiveawayEmbed(gwId);
+                if (removed) {
+                    await client.giveawayManager.updateGiveawayEmbed(gwId);
+                    await client.giveawayManager.logEvent(
+                        guildId,
+                        'Katılımcı Çıkarıldı',
+                        `**Ödül:** ${gw.prize}\n**Kullanıcı:** <@${userId}> (\`${userId}\`)`,
+                        '#F0B232',
+                        'entry_remove',
+                        session!.user.id,
+                        session!.user.username
+                    );
+                }
                 return sendJson(res, 200, { ok: removed });
             }
 
